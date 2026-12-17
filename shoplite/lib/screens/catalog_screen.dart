@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';  
 
 import '../core/catalog_utils.dart';
 import '../data/sample_products.dart';
@@ -20,12 +21,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
   String? _category; // null → бүх ангилал ("Бүгд")
   String _query = '';
 
-  void _openProduct(Product product) {
-    // 3-р лабд дэлгэрэнгүй дэлгэц рүү шилжинэ. Одоохондоо SnackBar.
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(product.title)));
-  }
+  void _openProduct(Product product) => context.push('/product/${product.id}');
 
   @override
   Widget build(BuildContext context) {
@@ -87,6 +83,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       itemBuilder: (context, i) => ProductCard(
                         product: visible[i],
                         onTap: () => _openProduct(visible[i]),
+                        heroTag: 'product-${visible[i].id}',
                       ),
                     ),
                   ),

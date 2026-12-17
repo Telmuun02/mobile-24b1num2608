@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../data/sample_products.dart';
 import '../models/product.dart';
@@ -63,7 +64,10 @@ class HomeScreen extends StatelessWidget {
               separatorBuilder: (_, _) => const SizedBox(width: 12),
               itemBuilder: (context, i) => SizedBox(
                 width: 160,
-                child: ProductCard(product: top[i]),  
+                child: ProductCard(
+                  product: top[i],
+                  onTap: () => context.push('/product/${top[i].id}'),
+                ),
               ),
             ),
           ),
