@@ -1,7 +1,3 @@
-// Лаборатори 5 — Даалгавар D3. Захиалгын форм.
-// Бүтэц бэлэн; TODO-г бөглөнө. Key-үүдийг (checkout-name, checkout-phone,
-// checkout-address, checkout-submit) өөрчлөхгүй — тест тэдгээрээр хайна.
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -16,7 +12,6 @@ import '../providers/cloud_orders_provider.dart';
 import '../providers/orders_provider.dart';
 import '../widgets/cloud_status_banner.dart';
 
-/// /checkout — захиалгын форм (нэвтэрсэн хэрэглэгчид).
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
 
@@ -26,7 +21,6 @@ class CheckoutScreen extends StatefulWidget {
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final _formKey = GlobalKey<FormState>();
-  // Нэрийг нэвтэрсэн хэрэглэгчийн бүтэн нэрээр урьдчилан бөглөнө.
   late final _name = TextEditingController(text: context.read<AuthProvider>().user?.fullName ?? '');
   final _phone = TextEditingController();
   final _address = TextEditingController();
@@ -45,7 +39,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    // await-ийн өмнө context-оос хэрэгтэй бүхнийг авна (await-ийн дараа context ашиглахгүй).
     final cart = context.read<CartProvider>();
     final orders = context.read<OrdersProvider>();
     final cloudOrders = context.read<CloudOrdersProvider?>();

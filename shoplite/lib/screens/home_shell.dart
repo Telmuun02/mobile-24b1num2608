@@ -4,9 +4,6 @@ import 'package:provider/provider.dart';
 
 import '../providers/cart_provider.dart';
 
-/// Доод NavigationBar бүхий үндсэн бүтэц. Таб бүр go_router-ийн
-/// StatefulShellBranch бөгөөд өөрийн Navigator, төлөвтэй (хайлтын текст,
-/// scroll байрлал хадгалагдана).
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key, required this.navigationShell});
 
@@ -14,7 +11,6 @@ class HomeShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // select — зөвхөн totalQuantity өөрчлөгдөхөд л дахин build хийнэ.
     final cartCount = context.select<CartProvider, int>((c) => c.totalQuantity);
 
     return Scaffold(
@@ -23,7 +19,6 @@ class HomeShell extends StatelessWidget {
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (i) => navigationShell.goBranch(
           i,
-          // идэвхтэй таб дээр дахин дарвал тухайн табын эхэнд буцна
           initialLocation: i == navigationShell.currentIndex,
         ),
         destinations: [

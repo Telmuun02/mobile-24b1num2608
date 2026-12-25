@@ -1,11 +1,6 @@
-// Лаборатори 5 — Даалгавар C1. Харанхуй горимыг shared_preferences-д хадгалах.
-// (Лаб 3–4-ийн SettingsProvider-ийг энэ файлаар солино.)
-
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Аппын тохиргоо. [prefs] өгөгдсөн бол харанхуй горимыг shared_preferences-д
-/// хадгалж, дахин нээхэд сэргээнэ. prefs-гүй (Лаб 3–4-ийн тест) бол санах ойд.
 class SettingsProvider extends ChangeNotifier {
   SettingsProvider([this._prefs]) {
     final saved = _prefs?.getString(themeKey);

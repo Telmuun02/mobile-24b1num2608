@@ -1,5 +1,3 @@
-// Лаборатори 6 — Даалгавар C5.
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -8,10 +6,6 @@ import '../data/firebase/order_cloud_repository.dart';
 import '../models/order.dart';
 import '../models/order_status.dart';
 
-/// Үүлэн дэх захиалгууд (Firestore) — бүх төхөөрөмжөөс хийсэн захиалга.
-///
-/// [bind]-ээр хэрэглэгч солигдох бүрт Firestore-ийн stream-д дахин
-/// subscribe хийнэ. Гарахад (uid == null) жагсаалт хоосорно.
 class CloudOrdersProvider extends ChangeNotifier {
   CloudOrdersProvider(this._repository);
 
@@ -29,7 +23,6 @@ class CloudOrdersProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
-  /// Нэвтэрсэн хэрэглэгчийг холбоно. Ижил uid дахин ирвэл юу ч хийхгүй.
   void bind(String? uid) {
     if (uid == _uid) return;
     _subscription?.cancel();
@@ -56,8 +49,6 @@ class CloudOrdersProvider extends ChangeNotifier {
     );
   }
 
-  /// Нэвтэрсэн бол захиалгыг upload хийнэ. Сүлжээгүй байсан ч Firestore
-  /// бичилтийг дотооддоо хадгалаад, холбогдмогц илгээдэг (offline persistence).
   Future<bool> upload(Order order) async {
     final uid = _uid;
     if (uid == null || _repository == null) return false;
@@ -71,7 +62,6 @@ class CloudOrdersProvider extends ChangeNotifier {
     }
   }
 
-  /// Энэ төхөөрөмжийн (SQLite) бүх захиалгыг үүл рүү хуулна.
   Future<int> uploadAll(List<Order> orders) async {
     final uid = _uid;
     if (uid == null || _repository == null) return 0;

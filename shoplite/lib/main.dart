@@ -11,9 +11,6 @@ import 'data/firebase/push_messaging.dart';
 import 'data/local/app_database.dart';
 import 'firebase_options.dart';
 
-/// Апп background / хаалттай үед ирсэн мэдэгдэл. Тусдаа isolate-д ажилладаг
-/// тул top-level функц байх ёстой ба UI-д хандаж болохгүй.
-/// (notification талбартай мэдэгдлийг систем өөрөө харуулдаг.)
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -21,13 +18,10 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 Future<void> main() async {
-  // runApp-аас өмнө plugin (shared_preferences, sqflite, firebase) ашиглахад заавал.
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   final database = await openAppDatabase();
 
-  // Лаб 6: Firebase. firebase_options.dart-ийг `flutterfire configure` үүсгэнэ.
-  // Тохируулаагүй бол апп үүлэн боломжгүйгээр (Лаб 5 шиг) ажиллана.
   var firebaseReady = false;
   try {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -42,7 +36,6 @@ Future<void> main() async {
     database: database,
     firebaseAuth: firebaseReady ? FirebaseAuth.instance : null,
     firestore: firebaseReady ? FirebaseFirestore.instance : null,
-    // FCM нь Android, iOS дээр л (web-д VAPID түлхүүр шаардана).
     messaging: firebaseReady && !kIsWeb ? FirebasePushMessaging() : null,
   ));
 }

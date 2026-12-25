@@ -7,7 +7,6 @@ import '../providers/cloud_auth_provider.dart';
 import '../providers/favorites_provider.dart';
 import '../providers/settings_provider.dart';
 
-/// Профайл ба тохиргоо.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 

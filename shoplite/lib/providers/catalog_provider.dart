@@ -1,5 +1,3 @@
-// Лаборатори 4 — Даалгавар D. Талбар, getter, loadInitial бэлэн; D1–D5-ыг бичнэ.
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -10,8 +8,6 @@ import '../models/product.dart';
 import '../models/product_page.dart';
 import 'catalog_state.dart';
 
-/// Каталогийн төлөв: хуудаслалт (infinite scroll), ангилал, debounce хайлт,
-/// ачаалах / алдаа / хоосон төлөв.
 class CatalogProvider extends ChangeNotifier {
   CatalogProvider(
     this._repository, {
@@ -33,7 +29,7 @@ class CatalogProvider extends ChangeNotifier {
   String? _error;
 
   Timer? _debounceTimer;
-  int _requestId = 0; // хуучин хүсэлтийн хариуг үл тоох
+  int _requestId = 0;
 
   List<Product> get products => List.unmodifiable(_products);
   List<String> get categories => _categories;
@@ -52,7 +48,6 @@ class CatalogProvider extends ChangeNotifier {
     return const Empty();
   }
 
-  /// Анх нээхэд: ангиллууд + эхний хуудас.
   Future<void> loadInitial() async {
     await Future.wait([_loadCategories(), refresh()]);
   }
@@ -61,17 +56,10 @@ class CatalogProvider extends ChangeNotifier {
     try {
       _categories = await _repository.fetchCategories();
       notifyListeners();
-    } on ApiException {
-      // ангилал ачаалагдаагүй ч каталог ажиллана
+    } on ApiException catch (_) {
     }
   }
 
-  /// D1. Эхний хуудсыг дахин ачаална (pull-to-refresh, "Дахин оролдох", ангилал / хайлт солих).
-  ///  - `final id = ++_requestId;` — хариу ирэхэд id өөрчлөгдсөн бол (шинэ хүсэлт эхэлсэн) үр дүнг хая
-  ///  - _isLoading = true, _error = null, notifyListeners()
-  ///  - _fetch(skip: 0) → _products-ийг солих, _hasMore = page.hasMore
-  ///  - ApiException бол _products.clear(), _error = e.message
-  ///  - finally: (id == _requestId үед) _isLoading = false, notifyListeners()
   Future<void> refresh() async {
     final id = ++_requestId;
     _isLoading = true;
@@ -97,10 +85,6 @@ class CatalogProvider extends ChangeNotifier {
     }
   }
 
-  /// D2. Дараагийн хуудас: skip = _products.length.
-  ///  - Ачаалж байгаа (_isLoading, _isLoadingMore), дуусчихсан (!_hasMore) эсвэл
-  ///    алдаатай (_error != null) бол ЮУ Ч ХИЙХГҮЙ — давхар хүсэлтээс сэргийлнэ (тест 5.3)
-  ///  - _isLoadingMore-ийг refresh-ийн _isLoading-той адил ашигла; ирсэн барааг addAll
   Future<void> loadMore() async {
     final isTyping = _debounceTimer?.isActive ?? false;
     if (_isLoading || _isLoadingMore || !_hasMore || _error != null || isTyping) {
@@ -125,7 +109,6 @@ class CatalogProvider extends ChangeNotifier {
     }
   }
 
-  /// D3. Ангилал сонгох (null → бүгд): хайлтын таймерыг цуцалж, _query = '', дараа нь refresh().
   Future<void> setCategory(String? category) {
     _debounceTimer?.cancel();
     _category = category;
@@ -133,8 +116,6 @@ class CatalogProvider extends ChangeNotifier {
     return refresh();
   }
 
-  /// D4. Хайлт (debounce): _query = query.trim(); өмнөх Timer-ийг цуцалж,
-  /// `Timer(debounce, () { _category = null; refresh(); })` шинээр эхлүүл.
   void setQuery(String query) {
     _query = query.trim();
     _debounceTimer?.cancel();
@@ -144,8 +125,6 @@ class CatalogProvider extends ChangeNotifier {
     });
   }
 
-  /// D5. _query хоосон биш бол _repository.search(...), үгүй бол
-  /// _repository.fetchProducts(limit: pageSize, skip: skip, category: _category).
   Future<ProductPage> _fetch({required int skip}) {
     if (_query.isNotEmpty) {
       return _repository.search(_query, limit: pageSize, skip: skip);

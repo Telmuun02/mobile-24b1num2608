@@ -1,7 +1,3 @@
-// Лаборатори 5 — Даалгавар C2. Токен хадгалах ба auto-login.
-// (Лаб 4-ийн AuthProvider-ийг энэ файлаар солино. login() Лаб 4-тэй ижил, зөвхөн
-//  токен хадгалах мөр нэмэгдэнэ.)
-
 import 'package:flutter/foundation.dart';
 
 import '../data/api_client.dart';
@@ -9,8 +5,6 @@ import '../data/auth_repository.dart';
 import '../data/local/token_storage.dart';
 import '../models/user.dart';
 
-/// Нэвтрэлтийн төлөв. Токеныг [TokenStorage]-д хадгалж, апп дахин нээгдэхэд
-/// [restore]-оор автоматаар нэвтэрнэ (auto-login).
 class AuthProvider extends ChangeNotifier {
   AuthProvider(this._repository, {TokenStorage? storage}) : _storage = storage ?? MemoryTokenStorage();
 
@@ -30,7 +24,6 @@ class AuthProvider extends ChangeNotifier {
   bool get isRestoring => _isRestoring;
   String? get error => _error;
 
-  /// Амжилттай бол true. Алдаа гарвал [error]-д мессеж бичиж false буцаана.
   Future<bool> login(String username, String password) async {
     _isLoading = true;
     _error = null;
@@ -50,12 +43,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  /// 4.2–4.4 Хадгалсан токеноор /auth/me дуудаж сэргээнэ.
-  /// - токен байхгүй (null) → юу ч хийхгүй
-  /// - _isRestoring = true, notify
-  /// - _repository.me(saved) амжилттай → _user, _token олгоно
-  /// - ApiException statusCode 401 → _storage.clear(); бусад алдаа (сүлжээгүй) → токеныг ҮЛДЭЭНЭ
-  /// - finally: _isRestoring = false, notify
   Future<void> restore() async {
     final saved = await _storage.read();
     if (saved == null) return;
@@ -72,7 +59,6 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  /// 4.5 Гарах: санах ойг цэвэрлэж, notify, дараа нь _storage.clear().
   Future<void> logout() async {
     _token = null;
     _user = null;

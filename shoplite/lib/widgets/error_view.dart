@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Алдааны мессеж ба "Дахин оролдох" товч.
 class ErrorView extends StatelessWidget {
   const ErrorView({super.key, required this.message, this.onRetry});
 

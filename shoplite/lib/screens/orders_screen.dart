@@ -8,10 +8,6 @@ import '../models/product.dart';
 import '../providers/cloud_orders_provider.dart';
 import '../providers/orders_provider.dart';
 
-/// /orders — захиалгын түүх.
-///
-/// Лаб 6: Firebase-д нэвтэрсэн бол 2 таб — «Энэ төхөөрөмж» (SQLite) ба
-/// «Үүлэн» (Firestore, бүх төхөөрөмжийн захиалга, бодит цагт шинэчлэгдэнэ).
 class OrdersScreen extends StatelessWidget {
   const OrdersScreen({super.key});
 

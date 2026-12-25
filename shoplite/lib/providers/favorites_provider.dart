@@ -1,5 +1,3 @@
-// Лаборатори 6 — Даалгавар D2–D3.
-
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -8,11 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/firebase/favorites_cloud_repository.dart';
 import '../models/product.dart';
 
-/// Дуртай бараа. Product-ийг бүтнээр нь (toJson) shared_preferences-д
-/// хадгалдаг тул сүлжээгүй үед ч жагсаалт харагдана.
-///
-/// Лаб 6: [attachCloud]-оор Firebase хэрэглэгчтэй холбовол локал ба
-/// үүлэн жагсаалтыг нэгтгэж (union), цаашдын өөрчлөлтийг хоёуланд нь бичнэ.
 class FavoritesProvider extends ChangeNotifier {
   FavoritesProvider([this._prefs]) {
     for (final raw in _prefs?.getStringList(storageKey) ?? const <String>[]) {
@@ -47,9 +40,6 @@ class FavoritesProvider extends ChangeNotifier {
     removed ? cloud.remove(uid, product.id) : cloud.add(uid, product);
   }
 
-  /// Нэвтрэх үед: үүлэн жагсаалтыг татаж локалтай нэгтгээд, үүлэнд
-  /// байхгүйг нь upload хийнэ. Гарах үед (uid == null) холбоосыг салгана —
-  /// локал жагсаалт хэвээр үлдэнэ.
   Future<void> attachCloud(FavoritesCloudRepository? cloud, String? uid) async {
     _cloud = cloud;
     _uid = uid;

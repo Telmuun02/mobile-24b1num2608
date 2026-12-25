@@ -1,17 +1,9 @@
-// Лаборатори 6 — Даалгавар E3.
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
 import '../data/firebase/push_messaging.dart';
 
-/// Push мэдэгдэл (FCM) — зөвшөөрөл, токен, ирсэн мэдэгдлүүд.
-///
-/// - [init]: зөвшөөрөл асууж, токен авч, мэдэгдлийн stream-үүдийг сонсоно.
-/// - [bindUser]: нэвтэрсэн хэрэглэгчийн баримтад токеныг хадгална.
-/// - Foreground мэдэгдэл → [onForeground] (апп SnackBar харуулна).
-/// - Мэдэгдэл дарж нээсэн → [onOpen]-д замыг дамжуулна (router.go).
 class PushProvider extends ChangeNotifier {
   PushProvider(this._messaging, this._tokens, {this.onForeground, this.onOpen});
 
@@ -58,8 +50,6 @@ class PushProvider extends ChangeNotifier {
     if (initial != null) _open(initial);
   }
 
-  /// Хэрэглэгч солигдоход дуудна. Гарсан бол хуучин хэрэглэгчээс токеныг хасна —
-  /// эс бөгөөс өөр хүн энэ утсанд нэвтэрсэн ч өмнөх хүний мэдэгдэл ирнэ.
   Future<void> bindUser(String? uid) async {
     if (uid == _uid) return;
     final previous = _uid;

@@ -1,9 +1,3 @@
-// Лаборатори 4 — Даалгавар B. dummyjson.com-ийн хэрэглэгч (/auth/login, /auth/me).
-//
-// JSON жишээ:
-// {"id": 1, "username": "emilys", "email": "emily.johnson@x.dummyjson.com",
-//  "firstName": "Emily", "lastName": "Johnson", "image": "https://dummyjson.com/icon/emilys/128"}
-
 class User {
   final int id;
   final String username;
@@ -21,9 +15,6 @@ class User {
     this.image = '',
   });
 
-  /// B1. JSON → User.
-  /// - id, username заавал байна (`as int`, `as String`).
-  /// - Бусад талбар байхгүй (null) бол '' (`as String? ?? ''`).
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: json['id'] as int,
@@ -35,7 +26,6 @@ class User {
     );
   }
 
-  /// B2. "Emily Johnson". firstName, lastName хоёулаа хоосон бол username.
   String get fullName {
     final name = '$firstName $lastName'.trim();
     return name.isEmpty ? username : name;

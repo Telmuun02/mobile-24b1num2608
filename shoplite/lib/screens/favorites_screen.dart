@@ -8,9 +8,6 @@ import '../providers/favorites_provider.dart';
 import '../widgets/cloud_status_banner.dart';
 import '../widgets/product_image.dart';
 
-/// /favorites — дуртай барааны жагсаалт.
-///
-/// Лаб 6: AppBar-ын үүлэн дүрс ба дээд талын карт синхрончлолын төлөвийг харуулна.
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
 

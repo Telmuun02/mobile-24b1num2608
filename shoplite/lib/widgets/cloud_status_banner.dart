@@ -4,10 +4,6 @@ import 'package:provider/provider.dart';
 
 import '../providers/cloud_auth_provider.dart';
 
-/// Үүлэн синхрончлолын төлөвийг харуулах жижиг карт (Лаб 6).
-///
-/// Нүүр, Дуртай бараа, Checkout дэлгэцүүд ашиглана. Дарахад /account нээгдэнэ.
-/// CloudAuthProvider байхгүй (Лаб 4-ийн тест) бол юу ч зурахгүй.
 class CloudStatusBanner extends StatelessWidget {
   const CloudStatusBanner({
     super.key,
@@ -16,10 +12,8 @@ class CloudStatusBanner extends StatelessWidget {
     this.margin = const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
   });
 
-  /// Нэвтэрсэн үеийн текст — и-мэйлийг аргументаар авна.
   final String Function(String email) signedIn;
 
-  /// Нэвтрээгүй үеийн текст.
   final String signedOut;
   final EdgeInsetsGeometry margin;
 
