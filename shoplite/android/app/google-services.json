@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "733117685094",
+    "project_id": "shoplite-31132",
+    "storage_bucket": "shoplite-31132.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:733117685094:android:6f27dd8a8903a2ad63fca7",
+        "android_client_info": {
+          "package_name": "mn.edu.student.shoplite"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNfi6p_j8FHKOJrDDxjcEyQ1kqnC2uJdY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
