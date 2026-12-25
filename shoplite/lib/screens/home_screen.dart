@@ -8,7 +8,6 @@ import '../widgets/cloud_status_banner.dart';
 import '../widgets/error_view.dart';
 import '../widgets/product_card.dart';
 
-/// Нүүр: баннер, үүлэн бүртгэлийн төлөв (Лаб 6) ба API-гаас ачаалсан онцлох бараа (FutureBuilder).
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -17,8 +16,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Future-ийг build() дотор биш, initState-д нэг удаа үүсгэнэ —
-  // эс бөгөөс rebuild бүрт шинэ хүсэлт илгээгдэнэ.
   late Future<ProductPage> _featured;
 
   @override
@@ -57,7 +54,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
-          // Лаб 6: үүлэн бүртгэлийн төлөв
           CloudStatusBanner(
             margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             signedIn: (email) => 'Сайн уу, $email — захиалга, дуртай бараа үүлэнд хадгалагдаж байна',

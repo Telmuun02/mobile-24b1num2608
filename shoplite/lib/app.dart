@@ -1,4 +1,3 @@
-// show — firebase_auth-д ч `AuthProvider` гэсэн класс бий (нэрийн давхцал).
 import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseFirestore;
 import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'package:flutter/material.dart';
@@ -30,12 +29,6 @@ import 'providers/push_provider.dart';
 import 'providers/settings_provider.dart';
 
 class ShopLiteApp extends StatefulWidget {
-  /// Асинхрон эхлүүлэх шаардлагатай хамаарлуудыг main()-д бэлдэж дамжуулна.
-  /// Тестэд [httpClient]-д MockClient, [tokenStorage]-д MemoryTokenStorage өгнө.
-  ///
-  /// Лаб 6: [firebaseAuth], [firestore] өгвөл үүлэн боломжууд идэвхжинэ.
-  /// Тестэд MockFirebaseAuth, FakeFirebaseFirestore өгнө; өгөхгүй бол
-  /// апп Лаб 5 шиг офлайн ажиллана.
   const ShopLiteApp({
     super.key,
     required this.prefs,
@@ -69,7 +62,6 @@ class _ShopLiteAppState extends State<ShopLiteApp> {
   )..restore();
   late final GoRouter _router = createRouter(auth: _auth, cloud: _cloudAuth);
 
-  // ---- Лаб 6: Firebase
   late final FirebaseFirestore? _db = widget.firestore;
   late final CloudAuthProvider _cloudAuth = CloudAuthProvider(
     widget.firebaseAuth == null ? null : CloudAuthRepository(widget.firebaseAuth!),
@@ -94,8 +86,6 @@ class _ShopLiteAppState extends State<ShopLiteApp> {
     _push.init();
   }
 
-  /// Firebase хэрэглэгч солигдоход (нэвтрэх / гарах / auto-login)
-  /// үүлэн захиалга, дуртай бараа, push токеныг шинэ uid-тай холбоно.
   void _onCloudUserChanged() {
     final uid = _cloudAuth.uid;
     if (uid == _cloudOrders.uid && uid == _favorites.cloudUid) return;
@@ -128,17 +118,14 @@ class _ShopLiteAppState extends State<ShopLiteApp> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        // Repository / DAO — өөрчлөгддөггүй тул энгийн Provider
         Provider(create: (_) => ProductRepository(_api)),
         Provider(create: (_) => OrderDao(widget.database)),
-        // Төлөв — ChangeNotifierProvider
         ChangeNotifierProvider.value(value: _auth),
         ChangeNotifierProvider(create: (c) => CatalogProvider(c.read<ProductRepository>())..loadInitial()),
         ChangeNotifierProvider(create: (c) => OrdersProvider(c.read<OrderDao>())..load()),
         ChangeNotifierProvider(create: (_) => CartProvider(prefs: widget.prefs)),
         ChangeNotifierProvider.value(value: _favorites),
         ChangeNotifierProvider(create: (_) => SettingsProvider(widget.prefs)),
-        // Лаб 6 — State-д үүсгэсэн тул .value (dispose-ийг өөрсдөө хийнэ)
         ChangeNotifierProvider.value(value: _cloudAuth),
         ChangeNotifierProvider.value(value: _cloudOrders),
         ChangeNotifierProvider.value(value: _push),

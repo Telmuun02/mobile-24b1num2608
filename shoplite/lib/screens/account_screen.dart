@@ -1,5 +1,3 @@
-// Лаборатори 6. Firebase бүртгэлийн дэлгэц (бэлэн) — форм нь widgets/cloud_auth_form.dart (TODO F1).
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,10 +7,6 @@ import '../providers/orders_provider.dart';
 import '../providers/push_provider.dart';
 import '../widgets/cloud_auth_form.dart';
 
-/// /account — Firebase бүртгэл (Лаб 6).
-///
-/// Нэвтрээгүй бол нэвтрэх / бүртгүүлэх форм, нэвтэрсэн бол синхрончлолын
-/// төлөв, «Захиалгыг үүл рүү хуулах», «Гарах».
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
 

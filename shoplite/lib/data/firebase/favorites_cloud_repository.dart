@@ -1,12 +1,7 @@
-// Лаборатори 6 — Даалгавар D1.
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../models/product.dart';
 
-/// Дуртай барааг Firestore-д хадгална.
-///
-///   users/{uid}/favorites/{productId}   ← Product.toJson()
 class FavoritesCloudRepository {
   FavoritesCloudRepository(this._db);
 
@@ -20,15 +15,12 @@ class FavoritesCloudRepository {
     return [for (final d in snap.docs) Product.fromJson(d.data())];
   }
 
-  /// D1. _favorites(uid).doc('${product.id}').set(product.toJson())
   Future<void> add(String uid, Product product) =>
       _favorites(uid).doc('${product.id}').set(product.toJson());
 
-  /// D1. _favorites(uid).doc('$productId').delete()
   Future<void> remove(String uid, int productId) =>
       _favorites(uid).doc('$productId').delete();
 
-  /// Олон барааг нэг batch-аар нэмнэ (нэвтэрсэн үеийн нэгтгэл).
   Future<void> addAll(String uid, Iterable<Product> products) async {
     final batch = _db.batch();
     for (final product in products) {

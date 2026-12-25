@@ -10,8 +10,6 @@ import '../widgets/error_view.dart';
 import '../widgets/product_card.dart';
 import '../widgets/product_grid_skeleton.dart';
 
-/// Каталог: API-гаас хуудаслан ачаална (infinite scroll), pull-to-refresh,
-/// debounce хайлт, ангиллын шүүлтүүр.
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
 
@@ -29,8 +27,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
     _scroll.addListener(_onScroll);
   }
 
-  /// D6. Доод хэсэгт 300px-ээс бага үлдэхэд (_scroll.position.extentAfter < 300)
-  /// `context.read<CatalogProvider>().loadMore()` дуудна.
   void _onScroll() {
     if (_scroll.position.extentAfter < 300) {
       context.read<CatalogProvider>().loadMore();

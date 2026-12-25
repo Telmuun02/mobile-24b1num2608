@@ -1,5 +1,3 @@
-// Лаборатори 6 — Даалгавар B4.
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -7,15 +5,6 @@ import 'package:flutter/foundation.dart';
 import '../data/firebase/cloud_auth_repository.dart';
 import '../models/cloud_user.dart';
 
-/// Firebase бүртгэлийн төлөв (Лаб 6).
-///
-/// [repository] null бол Firebase тохируулаагүй (firebase_options.dart
-/// байхгүй, тест гэх мэт) — [isAvailable] false, UI үүлэн хэсгийг нуух ба
-/// апп өмнөх шигээ офлайн ажиллана.
-///
-/// Firebase өөрөө нэвтрэлтийг төхөөрөмжид хадгалдаг тул auto-login-д
-/// токен хадгалах шаардлагагүй — [CloudAuthRepository.userChanges]-д
-/// subscribe хийхэд л хангалттай.
 class CloudAuthProvider extends ChangeNotifier {
   CloudAuthProvider(this._repository) {
     _user = _repository?.currentUser;
@@ -65,7 +54,6 @@ class CloudAuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// isLoading / error-ийг нэг газар удирдана. Амжилттай бол true.
   Future<bool> _run(Future<void> Function() action) async {
     if (_repository == null) return false;
     _isLoading = true;

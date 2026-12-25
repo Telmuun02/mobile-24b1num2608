@@ -1,8 +1,3 @@
-// Лаборатори 4 — Даалгавар B. Хуудаслалттай (pagination) хариу.
-//
-// GET /products?limit=20&skip=40 →
-// {"products": [{...}, {...}], "total": 194, "skip": 40, "limit": 20}
-
 import 'product.dart';
 
 class ProductPage {
@@ -18,10 +13,6 @@ class ProductPage {
     required this.limit,
   });
 
-  /// B3. JSON → ProductPage.
-  /// - `json['products'] as List`-ийн элемент бүрийг Product.fromJson-оор хөрвүүл
-  ///   (collection for: `[for (final item in ...) Product.fromJson(...)]`).
-  /// - total, skip, limit байхгүй бол 0.
   factory ProductPage.fromJson(Map<String, dynamic> json) {
     return ProductPage(
       products: [
@@ -34,7 +25,6 @@ class ProductPage {
     );
   }
 
-  /// B4. Дараагийн хуудас байгаа эсэх: skip + ирсэн барааны тоо < total.
   bool get hasMore {
     return skip + products.length < total;
   }

@@ -1,5 +1,3 @@
-// Лаборатори 3 · Даалгавар E — сагс (/cart).
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -60,16 +58,10 @@ class CartScreen extends StatelessWidget {
                 ],
               ),
             )
-          // TODO E1: ListView.builder — мөр бүр Dismissible(key: ValueKey(product.id),
-          //   direction: endToStart, onDismissed → cart.remove) доторх ListTile:
-          //   title: нэр, subtitle: item.subtotal.asPrice,
-          //   trailing: [Icons.remove_circle_outline] Text('${item.quantity}') [Icons.add_circle_outline]
-          //   + дарахад OutOfStockException-ийг барьж SnackBar 'Нөөц хүрэлцэхгүй байна'   (E2, E3)
           : ListView.builder(
               itemCount: cart.items.length,
               itemBuilder: (context, i) => _CartItemTile(item: cart.items[i]),
             ),
-      // TODO E4: сагс хоосон биш үед доор нь 'Нийт: ' + Text(cart.totalPrice.asPrice)
       bottomNavigationBar: cart.isEmpty
           ? null
           : Padding(

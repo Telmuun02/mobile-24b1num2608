@@ -7,11 +7,6 @@ import '../providers/auth_provider.dart';
 import '../providers/cloud_auth_provider.dart';
 import '../widgets/cloud_auth_form.dart';
 
-/// /login — нэвтрэх. Амжилттай бол [from] зам руу (байхгүй бол /profile).
-///
-/// Лаб 6: хоёр таб — «ShopLite» (dummyjson, Лаб 4) ба «Үүлэн бүртгэл»
-/// (Firebase). Аль нэгээр нэвтэрсэн ч /checkout, /orders нээгдэнэ.
-/// CloudAuthProvider байхгүй (Лаб 4-ийн тест) бол зөвхөн ShopLite форм.
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key, this.from});
 
@@ -50,7 +45,6 @@ class LoginScreen extends StatelessWidget {
   }
 }
 
-/// «Үүлэн бүртгэл» таб: Firebase тохируулаагүй / нэвтэрсэн / форм.
 class _CloudLogin extends StatelessWidget {
   const _CloudLogin({required this.cloud, this.from});
 
@@ -90,7 +84,6 @@ class _CloudLogin extends StatelessWidget {
   }
 }
 
-/// «ShopLite» таб — Лаб 4-ийн dummyjson нэвтрэлт.
 class _ShopLiteLoginForm extends StatefulWidget {
   const _ShopLiteLoginForm({this.from});
 
@@ -117,7 +110,6 @@ class _ShopLiteLoginFormState extends State<_ShopLiteLoginForm> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
     final ok = await context.read<AuthProvider>().login(_username.text, _password.text);
-    // await-ийн дараа виджет устсан байж болно
     if (ok && mounted) context.go(widget.from ?? '/profile');
   }
 

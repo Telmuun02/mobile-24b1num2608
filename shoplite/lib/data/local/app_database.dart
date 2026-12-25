@@ -1,13 +1,9 @@
-// Лаборатори 5 — Даалгавар B2. SQLite өгөгдлийн сан нээх.
-
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 const _dbName = 'shoplite.db';
 const _dbVersion = 2;
 
-/// SQLite өгөгдлийн сан нээх. Анх удаа бол хүснэгтүүдийг үүсгэнэ.
-/// Тестэд [factory]-д databaseFactoryFfi, [path]-д inMemoryDatabasePath өгнө.
 Future<Database> openAppDatabase({DatabaseFactory? factory, String? path}) async {
   final f = factory ?? databaseFactory;
   final dbPath = path ?? p.join(await f.getDatabasesPath(), _dbName);

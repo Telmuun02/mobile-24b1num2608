@@ -12,7 +12,6 @@ import '../widgets/price_tag.dart';
 import '../widgets/product_image.dart';
 import '../widgets/rating_stars.dart';
 
-/// /product/:id — барааны дэлгэрэнгүйг API-гаас ачаална.
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({super.key, required this.productId});
 

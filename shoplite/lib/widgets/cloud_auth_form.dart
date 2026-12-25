@@ -1,5 +1,3 @@
-// Лаборатори 6 — Даалгавар F1. Firebase-ийн нэвтрэх / бүртгүүлэх форм.
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,11 +6,6 @@ import '../providers/cloud_auth_provider.dart';
 
 enum _Mode { signIn, register }
 
-/// Firebase-ийн нэвтрэх / бүртгүүлэх форм (Лаб 6).
-///
-/// /account болон /login-ийн «Үүлэн бүртгэл» таб хоёулаа ашиглана.
-/// Амжилттай бол [onSuccess] дуудагдана (/login үүгээр [from] руу шилжинэ);
-/// /account-д null — CloudAuthProvider мэдэгдэж, дэлгэц өөрөө шилжинэ.
 class CloudAuthForm extends StatefulWidget {
   const CloudAuthForm({super.key, this.onSuccess});
 
@@ -49,8 +42,6 @@ class _CloudAuthFormState extends State<CloudAuthForm> {
     final ok = _isRegister
         ? await auth.register(_name.text, _email.text, _password.text)
         : await auth.signIn(_email.text, _password.text);
-    // Амжилттай бол CloudAuthProvider мэдэгдэж, AccountScreen өөрөө
-    // нэвтэрсэн харагдац руу шилжинэ — navigation хэрэггүй.
     if (ok && mounted) widget.onSuccess?.call();
   }
 

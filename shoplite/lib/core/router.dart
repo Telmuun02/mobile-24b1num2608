@@ -1,6 +1,3 @@
-// Лаборатори 5 — Даалгавар D4. /checkout, /orders замууд ба redirect.
-// (Лаб 4-ийн router.dart-ыг энэ файлаар солино — Лаб 3–4-ийн замууд хэвээр.)
-
 import 'package:flutter/foundation.dart' show Listenable;
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -19,23 +16,8 @@ import '../screens/orders_screen.dart';
 import '../screens/product_detail_screen.dart';
 import '../screens/profile_screen.dart';
 
-/// Нэвтрээгүй хэрэглэгч орж болохгүй замууд.
 const protectedPaths = {'/checkout', '/orders'};
 
-/// Аппын бүх зам.
-///
-///   /               Нүүр      ┐
-///   /catalog        Каталог   │ StatefulShellRoute — NavigationBar-тай
-///   /cart           Сагс      │
-///   /profile        Профайл   ┘
-///   /product/:id    Дэлгэрэнгүй
-///   /favorites      Дуртай бараа
-///   /login          Нэвтрэх (?from=/буцах/зам)
-///   /checkout       Захиалах          ┐ нэвтрээгүй бол
-///   /orders         Захиалгын түүх    ┘ /login?from=... руу
-///   /account        Үүлэн бүртгэл (Лаб 6)
-///
-/// [auth] өгөгдвөл нэвтрэх / гарах бүрт redirect-ийг дахин шалгана.
 GoRouter createRouter({String initialLocation = '/', AuthProvider? auth, CloudAuthProvider? cloud}) {
   return GoRouter(
     initialLocation: initialLocation,

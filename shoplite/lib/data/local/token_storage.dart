@@ -1,16 +1,11 @@
-// Лаборатори 5 — Даалгавар C2. Нэвтрэх токен хадгалах.
-
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-/// Нэвтрэх токен хадгалах газар. Интерфейсээр салгасан тул тестэд
-/// [MemoryTokenStorage], бодит аппад [SecureTokenStorage] ашиглана.
 abstract interface class TokenStorage {
   Future<String?> read();
   Future<void> write(String token);
   Future<void> clear();
 }
 
-/// Android Keystore / iOS Keychain-д шифрлэж хадгална.
 class SecureTokenStorage implements TokenStorage {
   SecureTokenStorage([FlutterSecureStorage? storage]) : _storage = storage ?? const FlutterSecureStorage();
 
@@ -27,7 +22,6 @@ class SecureTokenStorage implements TokenStorage {
   Future<void> clear() => _storage.delete(key: _key);
 }
 
-/// Санах ойд (апп хаахад алга болно) — тест болон анхдагч утга (бэлэн).
 class MemoryTokenStorage implements TokenStorage {
   MemoryTokenStorage([this._token]);
 
