@@ -1,117 +1,50 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import 'cart_screen.dart';
-import 'catalog_screen.dart';
-import 'home_screen.dart';
-import 'profile_screen.dart';
+import '../providers/cart_provider.dart';
 
-/// Доод NavigationBar бүхий үндсэн бүтэц. IndexedStack нь таб солиход
-/// дэлгэц бүрийн төлөвийг (хайлтын текст, scroll) хадгална.
-class HomeShell extends StatefulWidget {
-  const HomeShell({
-    super.key,
-    required this.darkMode,
-    required this.onDarkModeChanged,
-  });
+/// Доод NavigationBar бүхий үндсэн бүтэц. Таб бүр go_router-ийн
+/// StatefulShellBranch бөгөөд өөрийн Navigator, төлөвтэй (хайлтын текст,
+/// scroll байрлал хадгалагдана).
+class HomeShell extends StatelessWidget {
+  const HomeShell({super.key, required this.navigationShell});
 
-  final bool darkMode;
-  final ValueChanged<bool> onDarkModeChanged;
-
-  @override
-  State<HomeShell> createState() => _HomeShellState();
-}
-
-typedef _Tab = ({IconData icon, IconData selectedIcon, String label});
-
-const List<_Tab> _tabs = [
-  (icon: Icons.home_outlined, selectedIcon: Icons.home, label: 'Нүүр'),
-  (
-    icon: Icons.grid_view_outlined,
-    selectedIcon: Icons.grid_view,
-    label: 'Каталог',
-  ),
-  (
-    icon: Icons.shopping_cart_outlined,
-    selectedIcon: Icons.shopping_cart,
-    label: 'Сагс',
-  ),
-  (icon: Icons.person_outline, selectedIcon: Icons.person, label: 'Профайл'),
-];
-
-class _HomeShellState extends State<HomeShell> {
-  int _index = 0;
-
-  final _bodyKey = GlobalKey();
-
-  void _select(int i) => setState(() => _index = i);
+  final StatefulNavigationShell navigationShell;
 
   @override
   Widget build(BuildContext context) {
-    final body = IndexedStack(
-      key: _bodyKey,
-      index: _index,
+    // select — зөвхөн totalQuantity өөрчлөгдөхөд л дахин build хийнэ.
+    final cartCount = context.select<CartProvider, int>((c) => c.totalQuantity);
 
-      children: [
-        const HomeScreen(),
-
-        const CatalogScreen(),
-
-        const CartScreen(),
-
-        ProfileScreen(
-          darkMode: widget.darkMode,
-          onDarkModeChanged: widget.onDarkModeChanged,
+    return Scaffold(
+      body: navigationShell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: navigationShell.currentIndex,
+        onDestinationSelected: (i) => navigationShell.goBranch(
+          i,
+          // идэвхтэй таб дээр дахин дарвал тухайн табын эхэнд буцна
+          initialLocation: i == navigationShell.currentIndex,
         ),
-      ],
-    );
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth >= 900) {
-          return Scaffold(
-            body: Row(
-              children: [
-                NavigationRail(
-                  selectedIndex: _index,
-                  onDestinationSelected: _select,
-                  labelType: NavigationRailLabelType.all,
-
-                  destinations: [
-                    for (final t in _tabs)
-                      NavigationRailDestination(
-                        icon: Icon(t.icon),
-                        selectedIcon: Icon(t.selectedIcon),
-                        label: Text(t.label),
-                      ),
-                  ],
-                ),
-
-                const VerticalDivider(width: 1),
-
-                Expanded(child: body),
-              ],
+        destinations: [
+          const NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Нүүр'),
+          const NavigationDestination(icon: Icon(Icons.grid_view_outlined), selectedIcon: Icon(Icons.grid_view), label: 'Каталог'),
+          NavigationDestination(
+            icon: Badge(
+              isLabelVisible: cartCount > 0,
+              label: Text('$cartCount'),
+              child: const Icon(Icons.shopping_cart_outlined),
             ),
-          );
-        }
-
-        return Scaffold(
-          body: body,
-
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _index,
-            onDestinationSelected: _select,
-
-            destinations: [
-              for (final t in _tabs)
-                NavigationDestination(
-                  icon: Icon(t.icon),
-                  selectedIcon: Icon(t.selectedIcon),
-                  label: t.label,
-                ),
-            ],
+            selectedIcon: Badge(
+              isLabelVisible: cartCount > 0,
+              label: Text('$cartCount'),
+              child: const Icon(Icons.shopping_cart),
+            ),
+            label: 'Сагс',
           ),
-        );
-      },
+          const NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Профайл'),
+        ],
+      ),
     );
   }
 }

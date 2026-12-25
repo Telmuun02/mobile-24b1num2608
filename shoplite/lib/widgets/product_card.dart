@@ -21,10 +21,11 @@ import 'rating_stars.dart';
 ///              └─ PriceTag(product)
 ///
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key, required this.product, this.onTap});
+  const ProductCard({super.key, required this.product, this.onTap, this.heroTag});
 
   final Product product;
   final VoidCallback? onTap;
+  final Object? heroTag;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +42,11 @@ class ProductCard extends StatelessWidget {
             Expanded(
               child: Stack(
                 children: [
-                  Positioned.fill(child: ProductImage(url: product.thumbnail)),
+                  Positioned.fill(
+                    child: heroTag == null
+                        ? ProductImage(url: product.thumbnail)
+                        : Hero(tag: heroTag!, child: ProductImage(url: product.thumbnail)),
+                  ),
                   if (product.discountPercentage > 0)
                     Positioned(
                       top: 8,
